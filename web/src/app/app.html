@@ -1,1 +1,7 @@
 <router-outlet />
+
+<main class="min-h-screen bg-slate-950 p-8 text-slate-100">
+  <div class="max-w-md">
+      <app-snippet-card [snippet]="mockSnippet()" (toggleFavorite)="toggleMockFavorite()"/>
+  </div>
+</main>

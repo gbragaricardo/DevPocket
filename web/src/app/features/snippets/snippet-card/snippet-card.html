@@ -1,1 +1,22 @@
-<p>snippet-card works!</p>
+<article class="rounded-xl border shadow-md border-slate-800 bg-slate-900 p-4 flex flex-col gap-3">
+    <header class="flex items-center justify-between gap-2">
+        <h2 class="font-semibold text-slate-100">
+            {{ snippet().title }}
+        </h2>
+
+        <div class="flex items-center gap-2 flex-wrap">
+            <span class="rounded bg-slate-800 px-2 py-0.5 text-xs text-slate-300">
+                {{ snippet().tag }}
+            </span>
+
+            <button type="button"
+                    (click)="toggleFavorite.emit(snippet())"
+                    [class.text-amber-400]="snippet().isFavorite"
+                    [class.text-slate-500]="!snippet().isFavorite"
+                    class="flex items-center justify-center text-lg hover:text-amber-300 transition-colors cursor-pointer">
+
+                    <ng-icon [name]="snippet().isFavorite ? 'fluentStarFilled' : 'fluentStar'"/>
+            </button>
+        </div>
+    </header>
+</article>
