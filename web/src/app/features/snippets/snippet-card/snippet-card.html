@@ -9,14 +9,42 @@
                 {{ snippet().tag }}
             </span>
 
-            <button type="button"
-                    (click)="toggleFavorite.emit(snippet())"
-                    [class.text-amber-400]="snippet().isFavorite"
-                    [class.text-slate-500]="!snippet().isFavorite"
-                    class="flex items-center justify-center text-lg hover:text-amber-300 transition-colors cursor-pointer">
+            <button type="button" (click)="toggleFavorite.emit(snippet())" [class.text-amber-400]="snippet().isFavorite"
+                [class.text-slate-500]="!snippet().isFavorite"
+                class="flex items-center justify-center text-lg hover:text-amber-300 transition-colors cursor-pointer">
 
-                    <ng-icon [name]="snippet().isFavorite ? 'fluentStarFilled' : 'fluentStar'"/>
+                <ng-icon [name]="snippet().isFavorite ? 'fluentStarFilled' : 'fluentStar'" />
             </button>
         </div>
     </header>
+
+    @if (snippet().description) {<p class="text-sm text-slate-400">{{ snippet().description }}</p> }
+
+    <pre class="rounded-lg bg-slate-950 p-3 font-mono text-sm text-emerald-400 overflow-x-auto">
+        <code>{{ snippet().command }}</code>
+    </pre>
+    <footer class="flex items-center justify-between">
+        <button (click)="copyCommand()" class="inline-flex items-center border border-slate-500 rounded px-2 py-0.5 cursor-pointer hover:bg-slate-600"
+                [class.bg-slate-600]="copied()" [class.bg-slate-900]="!copied()">
+
+            <span class="mr-2 text-sm">
+                @if (copied()) {
+                Copiado
+                }
+                @else {
+                Copiar
+                }
+            </span>
+
+            <ng-icon name="fluentCopy" />
+        </button>
+        <div class="flex gap-4">
+            <button (click)="edit.emit(snippet())" type="button" class="cursor-pointer">
+                <ng-icon name="fluentPen" />
+            </button>
+            <button (click)="delete.emit(snippet())" type="button" class="cursor-pointer">
+                <ng-icon name="fluentDelete" />
+            </button>
+        </div>
+    </footer>
 </article>

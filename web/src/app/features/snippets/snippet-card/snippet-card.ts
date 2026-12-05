@@ -1,12 +1,20 @@
 import { Component, input, output, signal } from '@angular/core';
 import { Snippet } from '../../../core/models/snippet.model';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { fluentStar } from '@ng-icons/fluent-ui';
+import { fluentStar, fluentCopy, fluentPen, fluentDelete } from '@ng-icons/fluent-ui';
 import { fluentStarFilled } from '@ng-icons/fluent-ui/filled';
+
 
 @Component({
   imports: [NgIcon],
-  viewProviders: [provideIcons({fluentStar, fluentStarFilled})],
+  viewProviders: [provideIcons(
+    {
+      fluentStar,
+      fluentStarFilled,
+      fluentCopy,
+      fluentPen,
+      fluentDelete
+    })],
   selector: 'app-snippet-card',
   templateUrl: './snippet-card.html',
 })
